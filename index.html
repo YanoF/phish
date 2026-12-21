@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phishing Test Result</title>
+<meta name="description" content="Security awareness exercise result page.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#04122b">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+  :root{
+    --deep:#04122b; --sea:#0a2a5c; --foam:#7fd3ff; --alert:#ff4d5e; --gold:#ffd166; --ink:#eaf4ff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    color:var(--ink);
+    background:linear-gradient(180deg,#0b3b7a 0%,var(--sea) 35%,var(--deep) 100%);
+    overflow-x:hidden;
+    min-height:100vh;
+  }
+
+  /* ---------- Ocean scene ---------- */
+  .ocean{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+  .bubble{
+    position:absolute;bottom:-40px;border-radius:50%;
+    background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.8),rgba(127,211,255,.15) 60%,transparent 70%);
+    animation:rise linear infinite;
+  }
+  @keyframes rise{to{transform:translateY(-115vh) translateX(30px);opacity:0}}
+  .ray{
+    position:absolute;top:-10%;width:120px;height:120%;
+    background:linear-gradient(180deg,rgba(255,255,255,.10),transparent 70%);
+    transform:skewX(-18deg);animation:sway 9s ease-in-out infinite alternate;
+  }
+  @keyframes sway{to{transform:skewX(-8deg) translateX(60px)}}
+
+  /* ---------- Hook + fish intro ---------- */
+  .hookline{
+    position:fixed;left:50%;top:0;width:2px;background:rgba(255,255,255,.7);
+    height:0;z-index:5;animation:drop 1.1s cubic-bezier(.3,1.4,.5,1) .3s forwards, reel 1s ease-in 2.6s forwards;
+  }
+  .hookline::after{
+    content:"🪝";position:absolute;bottom:-28px;left:-14px;font-size:30px;transform:scaleX(-1);
+  }
+  @keyframes drop{to{height:38vh}}
+  @keyframes reel{80%{opacity:1}to{height:0;opacity:0}}
+  .fish{
+    position:fixed;top:calc(38vh + 6px);left:-120px;font-size:56px;z-index:6;
+    animation:swim 1.2s ease-out 1.2s forwards, caught 1s ease-in 2.6s forwards;
+  }
+  @keyframes swim{to{left:calc(50% - 20px)}}
+  @keyframes caught{0%{transform:rotate(0)}30%{transform:rotate(-70deg)}100%{transform:rotate(-90deg) translateX(60vh);opacity:0}}
+
+  /* ---------- Main card ---------- */
+  main{position:relative;z-index:2;max-width:880px;margin:0 auto;padding:6vh 20px 60px}
+  .card{
+    background:rgba(4,18,43,.72);backdrop-filter:blur(10px);
+    border:1px solid rgba(127,211,255,.25);border-radius:22px;
+    padding:40px 34px;text-align:center;
+    box-shadow:0 20px 60px rgba(0,0,0,.45);
+    opacity:0;transform:translateY(40px) scale(.96);
+    animation:reveal .8s cubic-bezier(.2,1.3,.4,1) 3.3s forwards;
+  }
+  @keyframes reveal{to{opacity:1;transform:none}}
+  .badge{
+    display:inline-flex;align-items:center;gap:8px;
+    background:rgba(255,77,94,.15);color:var(--alert);
+    border:1px solid rgba(255,77,94,.5);border-radius:999px;
+    padding:6px 16px;font-weight:700;letter-spacing:.12em;font-size:.78rem;text-transform:uppercase;
+  }
+  .badge .dot{width:8px;height:8px;border-radius:50%;background:var(--alert);animation:blink 1s infinite}
+  @keyframes blink{50%{opacity:.2}}
+  h1{
+    font-size:clamp(1.8rem,4.6vw,3rem);line-height:1.15;margin:20px 0 10px;
+  }
+  h1 .fail{
+    color:var(--alert);display:inline-block;
+    animation:shake .5s 3.9s 2;
+  }
+  @keyframes shake{25%{transform:translateX(-6px) rotate(-2deg)}75%{transform:translateX(6px) rotate(2deg)}}
+  .sub{font-size:clamp(1.05rem,2.2vw,1.35rem);color:#cfe6ff;margin-bottom:26px}
+  .sub strong{color:var(--gold)}
+
+  .cta{
+    position:relative;display:inline-block;cursor:pointer;
+    background:linear-gradient(135deg,var(--gold),#ff9f43);color:#1a1300;
+    font-weight:800;font-size:1.1rem;padding:16px 34px;border:none;border-radius:14px;
+    box-shadow:0 8px 0 #b86b12,0 14px 30px rgba(255,159,67,.35);
+    transition:transform .15s, box-shadow .15s;text-decoration:none;
+  }
+  .cta:hover{transform:translateY(-2px)}
+  .cta:active{transform:translateY(6px);box-shadow:0 2px 0 #b86b12}
+  .cta::after{
+    content:"";position:absolute;inset:-6px;border-radius:18px;border:2px solid var(--gold);
+    animation:pulse 1.8s infinite;opacity:0;
+  }
+  @keyframes pulse{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(1.15)}}
+  .deadline{margin-top:14px;font-size:.9rem;color:#9fbfe0}
+
+  /* ---------- Sections ---------- */
+  section{margin-top:34px;opacity:0;animation:reveal .8s ease 3.9s forwards}
+  section h2{font-size:1.35rem;margin-bottom:6px}
+  section p.hint{color:#9fbfe0;margin-bottom:18px;font-size:.95rem}
+  .panel{
+    background:rgba(4,18,43,.72);border:1px solid rgba(127,211,255,.2);
+    border-radius:18px;padding:26px;backdrop-filter:blur(8px);
+  }
+
+  /* Spot-the-flags email */
+  .email{
+    background:#f7f9fc;color:#1d2533;border-radius:12px;text-align:left;
+    font-size:.95rem;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.35)
+  }
+  .email .bar{background:#e4e9f2;padding:12px 16px;font-size:.88rem;line-height:1.6;border-bottom:1px solid #d3dae6}
+  .email .body{padding:18px 16px;line-height:1.6}
+  .flag{
+    cursor:pointer;border-radius:4px;padding:0 2px;transition:background .2s, box-shadow .2s;
+    border-bottom:2px dashed transparent;
+  }
+  .flag:hover{border-bottom-color:#ffb020}
+  .flag.found{background:#ffe1e4;box-shadow:0 0 0 2px var(--alert);border-bottom-color:transparent}
+  .fake-btn{
+    display:inline-block;background:#2563eb;color:#fff;padding:8px 16px;border-radius:6px;margin:8px 0;
+  }
+  .progress{display:flex;align-items:center;gap:12px;margin:18px 0 6px}
+  .progress .track{flex:1;height:10px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden}
+  .progress .fill{height:100%;width:0;background:linear-gradient(90deg,var(--foam),var(--gold));transition:width .4s}
+  .feedback{min-height:1.6em;color:var(--gold);font-weight:600;text-align:left}
+
+  /* Tips cards (flip) */
+  .tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}
+  .tip{perspective:900px;height:170px;cursor:pointer}
+  .tip-inner{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+  .tip.flipped .tip-inner{transform:rotateY(180deg)}
+  .face{
+    position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;padding:18px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  }
+  .front{background:linear-gradient(160deg,#123a73,#0b2148);border:1px solid rgba(127,211,255,.3)}
+  .front .ico{font-size:2.4rem;margin-bottom:8px}
+  .front span{font-weight:700}
+  .front small{color:#9fbfe0;margin-top:6px}
+  .back{background:linear-gradient(160deg,#ffd166,#ff9f43);color:#1a1300;transform:rotateY(180deg);font-size:.93rem;font-weight:600}
+
+  footer{text-align:center;color:#7d9cc0;font-size:.85rem;margin-top:40px}
+
+  /* Confetti */
+  .confetti{position:fixed;top:-10px;width:10px;height:14px;z-index:20;pointer-events:none;animation:fall linear forwards}
+  @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition:none!important}
+    .hookline,.fish{display:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="ocean" id="ocean" aria-hidden="true"></div>
+<div class="hookline" aria-hidden="true"></div>
+<div class="fish" aria-hidden="true">🐟</div>
+
+<main>
+  <div class="card" role="alert">
+    <span class="badge"><span class="dot"></span> Simulated phishing exercise</span>
+    <h1>You have <span class="fail">failed</span> the phishing test</h1>
+    <p class="sub">Please take the <strong>mandatory training</strong>.</p>
+    <a class="cta" id="cta" href="https://phishingquiz.withgoogle.com/" target="_blank" rel="noopener noreferrer">Start mandatory training →</a>
+    <p class="deadline">Don't worry — this was only a drill, designed by the professor.<br>
+      Complete your training within <strong id="days">7</strong> days.</p>
+  </div>
+
+  <section>
+    <div class="panel">
+      <h2>🔍 Spot the red flags</h2>
+      <p class="hint">The email you clicked looked a lot like this one. Click every suspicious detail you can find.</p>
+
+      <div class="email">
+        <div class="bar">
+          <div><b>From:</b> IT Service Desk &lt;<span class="flag" data-tip="Look-alike domain: “it-supp0rt-desk.co” is not your company's real domain.">helpdesk@it-supp0rt-desk.co</span>&gt;</div>
+          <div><b>To:</b> <span class="flag" data-tip="Sent to undisclosed recipients — a mass mailing, not a message meant for you.">undisclosed-recipients</span></div>
+          <div><b>Subject:</b> <span class="flag" data-tip="Urgency and threats are classic pressure tactics.">URGENT: Your account will be suspended in 2 hours!!</span></div>
+        </div>
+        <div class="body">
+          <p><span class="flag" data-tip="Generic greeting — a real colleague would use your name.">Dear Valued User,</span></p>
+          <p>We detected unusual sign-in activity. To keep your mailbox, you must
+          <span class="flag" data-tip="Legitimate IT will never ask you to confirm your password by email.">verify your password</span> immediately.</p>
+          <span class="flag fake-btn" data-tip="The button's link points to an unknown site. Always hover to preview the real URL.">Verify Now</span>
+          <p>Failure to act will result in <span class="flag" data-tip="Threats of loss are designed to make you act before you think.">permanent data loss</span>.</p>
+          <p>Thank you,<br><span class="flag" data-tip="Vague signature with no name, phone number, or ticket reference.">The Support Team</span></p>
+        </div>
+      </div>
+
+      <div class="progress">
+        <div class="track"><div class="fill" id="fill"></div></div>
+        <b id="count">0 / 0</b>
+      </div>
+      <p class="feedback" id="feedback" aria-live="polite">Hover over the email and click on anything that seems off.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="panel">
+      <h2>🛟 Your phishing survival kit</h2>
+      <p class="hint">Tap a card to reveal the tip.</p>
+      <div class="tips">
+        <div class="tip" tabindex="0"><div class="tip-inner">
+          <div class="face front"><div class="ico">🖱️</div><span>Hover first</span><small>tap to flip</small></div>
+          <div class="face back">Hover over links to see the real address before you click.</div>
+        </div></div>
+        <div class="tip" tabindex="0"><div class="tip-inner">
+          <div class="face front"><div class="ico">⏱️</div><span>Slow down</span><small>tap to flip</small></div>
+          <div class="face back">Urgency is a weapon. Pause before acting on any “act now” message.</div>
+        </div></div>
+        <div class="tip" tabindex="0"><div class="tip-inner">
+          <div class="face front"><div class="ico">📧</div><span>Check the sender</span><small>tap to flip</small></div>
+          <div class="face back">Look closely at the domain — swapped letters like 0 for o are a giveaway.</div>
+        </div></div>
+        <div class="tip" tabindex="0"><div class="tip-inner">
+          <div class="face front"><div class="ico">🚩</div><span>Report it</span><small>tap to flip</small></div>
+          <div class="face back">Use your mail client's “Report Phishing” button. Reporting protects everyone.</div>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="training">This page is part of an authorized security awareness exercise.</footer>
+</main>
+
+<script>
+  // Ambient ocean: bubbles + light rays
+  const ocean = document.getElementById('ocean');
+  for (let i = 0; i < 4; i++) {
+    const r = document.createElement('div');
+    r.className = 'ray';
+    r.style.left = (10 + i * 25) + '%';
+    r.style.animationDelay = (-i * 2) + 's';
+    ocean.appendChild(r);
+  }
+  for (let i = 0; i < 28; i++) {
+    const b = document.createElement('div');
+    const s = 6 + Math.random() * 22;
+    b.className = 'bubble';
+    Object.assign(b.style, {
+      width: s + 'px', height: s + 'px',
+      left: Math.random() * 100 + '%',
+      animationDuration: 8 + Math.random() * 10 + 's',
+      animationDelay: -Math.random() * 15 + 's'
+    });
+    ocean.appendChild(b);
+  }
+
+  // Spot-the-flags game
+  const flags = [...document.querySelectorAll('.flag')];
+  const fill = document.getElementById('fill');
+  const count = document.getElementById('count');
+  const feedback = document.getElementById('feedback');
+  let found = 0;
+  count.textContent = `0 / ${flags.length}`;
+
+  flags.forEach(f => {
+    f.tabIndex = 0;
+    const hit = () => {
+      if (f.classList.contains('found')) { feedback.textContent = '✔ ' + f.dataset.tip; return; }
+      f.classList.add('found');
+      found++;
+      fill.style.width = (found / flags.length * 100) + '%';
+      count.textContent = `${found} / ${flags.length}`;
+      feedback.textContent = '🚩 ' + f.dataset.tip;
+      if (found === flags.length) {
+        setTimeout(() => {
+          feedback.textContent = '🎉 You found every red flag! Now lock it in with the mandatory training.';
+          confetti();
+        }, 1800);
+      }
+    };
+    f.addEventListener('click', hit);
+    f.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); hit(); } });
+  });
+
+  // Flip cards
+  document.querySelectorAll('.tip').forEach(t => {
+    const flip = () => t.classList.toggle('flipped');
+    t.addEventListener('click', flip);
+    t.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
+  });
+
+  // Confetti burst
+  function confetti() {
+    const colors = ['#ffd166', '#ff4d5e', '#7fd3ff', '#06d6a0', '#ffffff'];
+    for (let i = 0; i < 120; i++) {
+      const c = document.createElement('div');
+      c.className = 'confetti';
+      Object.assign(c.style, {
+        left: Math.random() * 100 + 'vw',
+        background: colors[i % colors.length],
+        animationDuration: 2 + Math.random() * 2.5 + 's',
+        animationDelay: Math.random() * .6 + 's'
+      });
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), 5500);
+    }
+  }
+
+  // CTA: external phishing training (opens in a new tab via the link's href/target).
+  document.getElementById('cta').addEventListener('click', () => confetti());
+</script>
+</body>
+</html>
